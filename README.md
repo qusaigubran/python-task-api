@@ -1,37 +1,32 @@
 <div align="center">
 
-# 🐍 Python Task API
+# Python Task API
 
-**A clean, tested REST API for managing tasks — built with FastAPI and SQLite.**
+**A learning project: a small REST API for managing tasks, built with FastAPI and SQLite.**
 
 [![CI](https://github.com/qusaigubran/python-task-api/actions/workflows/python-app.yml/badge.svg)](https://github.com/qusaigubran/python-task-api/actions/workflows/python-app.yml)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
-![Pytest](https://img.shields.io/badge/Tests-28_passing-0EA5E9?style=flat-square&logo=pytest&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-ready-2496ED?style=flat-square&logo=docker&logoColor=white)
 
-[Quick start](#-quick-start) · [API reference](#-api-reference) · [Interactive docs](#-interactive-docs) · [Testing](#-testing) · [Project structure](#-project-structure)
+[Quick start](#quick-start) · [API reference](#api-reference) · [Interactive docs](#interactive-docs) · [Testing](#testing) · [Project structure](#project-structure)
 
 </div>
 
 ---
 
-## ✨ Overview
+## Overview
 
-Python Task API is a backend project focused on the fundamentals of building a real API:
+I built this project to learn the fundamentals of building an API. It is not intended for production use. It covers:
 
 - **Routing** with FastAPI and a dedicated tasks router
 - **Validation** of request bodies with Pydantic models
 - **Persistence** in a local SQLite database
-- **Full CRUD** — create, list, update, and delete tasks
+- **CRUD operations** — create, list, update, and delete tasks
 - **Automated tests** with pytest (28 tests across all endpoints)
 - **CI** with GitHub Actions on every push and pull request
-- **Docker** support for a one-command local setup
+- **Docker** setup for local development
 
 ---
 
-## 🚀 Quick start
+## Quick start
 
 ### Option 1 — Run locally
 
@@ -56,9 +51,11 @@ docker compose up --build
 
 The API is now available at **http://127.0.0.1:8000**.
 
+The Docker setup runs the server with `--reload` and is meant for local development only.
+
 ---
 
-## 📖 Interactive docs
+## Interactive docs
 
 FastAPI generates live documentation from the code. Once the server is running, open:
 
@@ -72,7 +69,7 @@ Endpoints are grouped into **Health** and **Tasks**, each with a summary, descri
 
 ---
 
-## 🔌 API reference
+## API reference
 
 | Method | Endpoint | Description | Success | Errors |
 | :---: | :--- | :--- | :---: | :---: |
@@ -87,8 +84,8 @@ Endpoints are grouped into **Health** and **Tasks**, each with a summary, descri
 | Field | Type | Required | Notes |
 | :--- | :--- | :---: | :--- |
 | `id` | integer | — | Assigned automatically |
-| `title` | string | ✅ | Short description of the task |
-| `completed` | boolean | ❌ | Defaults to `false` on create |
+| `title` | string | Yes | Short description of the task |
+| `completed` | boolean | No | Defaults to `false` on create |
 
 <details>
 <summary><b>Examples</b></summary>
@@ -157,7 +154,7 @@ curl -X DELETE http://127.0.0.1:8000/tasks/1
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ```bash
 pytest -q
@@ -178,7 +175,7 @@ Every push and pull request to `main` runs the **Python Task API CI** workflow, 
 
 ---
 
-## 🗂️ Project structure
+## Project structure
 
 ```text
 python-task-api/
@@ -201,7 +198,7 @@ python-task-api/
 
 ---
 
-## 🛣️ Roadmap
+## Roadmap
 
 - [ ] `GET /tasks/{task_id}` to fetch a single task
 - [ ] `PATCH /tasks/{task_id}` for partial updates
